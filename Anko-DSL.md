@@ -122,7 +122,25 @@ Also, see [Extending Anko](doc/ADVANCED.md#extending-anko) if you need to create
 
 ## Using Anko DSL in your project
 
-<!-- TODO -->
+Basically, all you have to do is to add some compile dependencies:
+
+```gradle
+dependencies {
+    // The base DSL for the platform. sdk19, 21, 23, 25 are also available
+    compile 'org.jetbrains.anko:anko-sdk15:$anko_version'
+    
+    // Provides listener helpers with coroutines support
+    compile 'org.jetbrains.anko:anko-sdk15-coroutines:$anko_version'
+
+    // DSL support for the support-v4 and appcompat-v7 packages.
+    compile 'org.jetbrains.anko:anko-support-v4:$anko_version'
+    compile 'org.jetbrains.anko:anko-appcompat-v7:$anko_version'
+}
+```
+
+All dependencies transitively include `anko-common` artifact so you don't need to add it manually.
+
+If your project is not based on Gradle, just attach jars from the [jcenter repository](https://jcenter.bintray.com/org/jetbrains/anko/) as project library dependencies and that's it.
 
 ## Understanding Anko
 
