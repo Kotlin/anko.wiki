@@ -1,6 +1,3 @@
-Anko :heart: SQLite
-===========
-
 Have you ever been tired of parsing SQLite query results using Android cursors? You have to write lots of boilerplate code just to parse query result rows, and enclose it countless `try..finally` blocks to properly close all opened resources.
 
 Anko provides lots of extension functions to simplify communication with SQLite database.
