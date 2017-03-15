@@ -299,7 +299,7 @@ There is a special function called `transaction()` which allows you to enclose s
 
 ```kotlin
 transaction {
-	// Your transaction code
+    // Your transaction code
 }
 ```
 
