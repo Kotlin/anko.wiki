@@ -1,3 +1,28 @@
+## Contents
+
+* [Why Anko?](#why-anko)
+	* [Why DSL?](#why-dsl)
+	* [Supporting existing code](#supporting-existing-code)
+	* [How it works](#how-it-works)
+	* [Is it extensible?](#is-it-extensible)
+* [Using Anko DSL in your project](#using-anko-dsl-in-your-project)
+* [Understanding Anko](#understanding-anko)
+	* [Basics](#basics)
+    * [AnkoComponent](#ankocomponent)
+	* [Helper blocks](#helper-blocks)
+    * [Themed blocks](#themed-blocks)
+	* [Layouts and LayoutParams](#layouts-and-layoutparams)
+	* [Listeners](#listeners)
+    * [Custom coroutine context](#custom-coroutine-context)
+	* [Using resource identifiers](#using-resource-identifiers)
+	* [Instance shorthands](#instance-shorthands)
+	* [UI wrapper](#ui-wrapper)
+	* [Include tag](#include-tag)
+* [Anko Preview Plugin](#anko-preview-plugin)
+    * [Installing Anko Support plugin](#installing-anko-support-plugin)
+    * [Using the plugin](#using-the-plugin)
+    * [XML to DSL Converter](#xml-to-dsl-converter)
+
 ## Why Anko?
 
 ### Why DSL?
