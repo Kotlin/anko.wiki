@@ -31,7 +31,7 @@ dependencies {
 
 ## Accessing database
 
-If you use `SQLiteOpenHelper`, you generally call `getReadableDatabase()` or `getWritableDatabase()` (result is actually the same in production code), but then you must be sure to call the `close()` method on the received `SQLiteDatabase`. Also, you have to cache the helper class somewhere, and if you use it from several threads, you must be aware of the concurrent access. All this is pretty though. That is why Android developers not really keen on default SQLite API and prefer to use fairly expensive wrappers such as ORMs instead.
+If you use `SQLiteOpenHelper`, you generally call `getReadableDatabase()` or `getWritableDatabase()` (result is actually the same in production code), but then you must be sure to call the `close()` method on the received `SQLiteDatabase`. Also, you have to cache the helper class somewhere, and if you use it from several threads, you must be aware of the concurrent access. All this is pretty tough. That is why Android developers not really keen on default SQLite API and prefer to use fairly expensive wrappers such as ORMs instead.
 
 Anko provides a special class `ManagedSQLiteOpenHelper` that seamlessly replaces the default one. That's how you can use it:
 
@@ -76,7 +76,7 @@ database.use {
 }
 ```
 
-Database will be closed for sure after executing all code inside `{}`.
+The database will be closed for sure after executing all code inside `{}`.
 
 Asynchronous call example:
 
@@ -114,7 +114,7 @@ database.use {
 }
 ```
 
-In SQLite there are five main types: `NULL`, `INTEGER`, `REAL`, `TEXT` and `BLOB`. But each column may have some modificators like `PRIMARY KEY` or `UNIQUE`. You can append such modificators with "adding" them to the primary type name.
+In SQLite, there are five main types: `NULL`, `INTEGER`, `REAL`, `TEXT` and `BLOB`. But each column may have some modifiers like `PRIMARY KEY` or `UNIQUE`. You can append such modifiers with "adding" them to the primary type name.
 
 To drop table, use the `dropTable` function:
 
@@ -185,7 +185,7 @@ db.select("User", "name")
         "userId" to 42)
 ```
 
-Here, `{userId}` part will be replaced with `42` and `{userName}` — with `'John'`. Value will be escaped if its type is not numeric (`Int`, `Float` etc.) or `Boolean`. For any other types, `toString()` representation will be used.
+Here, `{userId}` part will be replaced with `42` and `{userName}` — with `'John'`. The value will be escaped if its type is not numeric (`Int`, `Float` etc.) or `Boolean`. For any other types, `toString()` representation will be used.
 
 `whereSimple` function accepts arguments of `String` type. It works the same as [`query()`](http://developer.android.com/reference/android/database/sqlite/SQLiteDatabase.html#query(java.lang.String,%20java.lang.String[],%20java.lang.String,%20java.lang.String[],%20java.lang.String,%20java.lang.String,%20java.lang.String)) from `SQLiteDatabase` (question marks `?` will be replaced with actual values from arguments).
 
@@ -209,7 +209,7 @@ Method                                | Description
 
 Note that `parseSingle()` and `parseOpt()` will throw an exception if the received Cursor contains more than one row.
 
-Now the question is: what is `rowParser`? Well, each function support two different types of parsers: `RowParser` and `MapRowParser`:
+Now the question is: what is `rowParser`? Well, each function supports two different types of parsers: `RowParser` and `MapRowParser`:
 
 ```kotlin
 interface RowParser<T> {
@@ -221,7 +221,7 @@ interface MapRowParser<T> {
 }
 ```
 
-If you want to write your query in a very efficient way, use RowParser (but then you must know the index of each column). `parseRow` accepts a list of `Any` (the type of `Any` could practically be nothing but `Long`, `Double`, `String` or `ByteArray`). `MapRowParser`, on the other hand, lets you to get row values by using column names.
+If you want to write your query in a very efficient way, use RowParser (but then you must know the index of each column). `parseRow` accepts a list of `Any` (the type of `Any` could practically be nothing but `Long`, `Double`, `String` or `ByteArray`). `MapRowParser`, on the other hand, lets you get row values by using column names.
 
 Anko already has parsers for simple single-column rows:
 
@@ -233,7 +233,7 @@ Anko already has parsers for simple single-column rows:
 * `StringParser`
 * `BlobParser`
 
-Also you can create a row parser from class constructor. Assuming you have a class:
+Also, you can create a row parser from the class constructor. Assuming you have a class:
 
 ```kotlin
 class Person(val firstName: String, val lastName: String, val age: Int)
@@ -245,7 +245,7 @@ The parser will be as simple as:
 val rowParser = classParser<Person>()
 ```
 
-For now Anko **does not support** creating such parsers if the primary constructor has optional parameters. Also note that constructor will be invoked using Java Reflection so writing a custom `RowParser` is more reasonable for huge data sets.
+For now, Anko **does not support** creating such parsers if the primary constructor has optional parameters. Also, note that constructor will be invoked using Java Reflection so writing a custom `RowParser` is more reasonable for huge data sets.
 
 If you are using Anko `db.select()` builder, you can directly call `parseSingle`, `parseOpt` or `parseList` on it and pass an appropriate parser.
 
@@ -277,7 +277,7 @@ Anko provides a way to access SQLite `Cursor` in functional way. Just call `curs
 
 ## Updating values
 
-Let's give the a new name to one of our users:
+Let's give the new name to one of our users:
 
 ```kotlin
 update("User", "name" to "Alice")
@@ -303,7 +303,7 @@ transaction {
 }
 ```
 
-Transaction will be marked marked as successful if no exception was thrown inside the `{}` block.
+The transaction will be marked as successful if no exception was thrown inside the `{}` block.
 
 <table>
 <tr><td width="50px" align="center">:penguin:</td>
