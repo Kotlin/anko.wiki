@@ -1,5 +1,3 @@
-# Anko DSL
-
 ## Why Anko?
 
 ### Why DSL?
