@@ -118,8 +118,6 @@ public inline fun ViewManager.mapView(theme: Int = 0, init: MapView.() -> Unit):
 }
 ```
 
-Also, see [Extending Anko](doc/ADVANCED.md#extending-anko) if you need to create top-level DSL views.
-
 ## Using Anko DSL in your project
 
 Basically, all you have to do is to add some compile dependencies:
