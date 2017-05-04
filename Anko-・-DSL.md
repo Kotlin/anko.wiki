@@ -183,10 +183,10 @@ override fun onCreate(savedInstanceState: Bundle?) {
 
 `verticalLayout` (a `LinearLayout` but already with a `LinearLayout.VERTICAL` orientation), `editText` and `button` are [extension functions](http://kotlinlang.org/docs/reference/extensions.html) that constructs the new `View` instance and adds it to the parent. We will reference such functions as *blocks*.
 
-Blocks exist for almost every `View` in Android framework, and they work in `Activities`, `Fragments` (both default and that from `android.support` package) and even for `Context`. For example, if you have a `Context` instance, you can write blocks like this:
+Blocks exist for almost every `View` in Android framework, and they work in `Activities`, `Fragments` (both default and that from `android.support` package) and even for `Context`. For example, if you have an `AnkoContext` instance, you can write blocks like this:
 
 ```kotlin
-val name: EditText = with(myContext) {
+val name: EditText = with(ankoContext) {
     editText {
         hint = "Name"
     }
