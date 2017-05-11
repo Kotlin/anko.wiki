@@ -19,9 +19,9 @@ dependencies {
 
 ## `asReference()`
 
-If your asynchronous API does not support cancellation, your coroutine may be suspended for indefinite time period. So capturing the strong reference to the `Activity` or `Fragment` instance may cause a memory leak.
+If your asynchronous API does not support cancellation, your coroutine may be suspended for indefinite time period. As a coroutine holds the strong references to captured objects, capturing the instance of `Activity` or `Fragment` instance may cause a memory leak.
 
-Use `asReference()` in such cases instead of capturing to prevent leaks:
+Use `asReference()` in such cases instead of the direct capturing:
 
 ```kotlin
 suspend fun getData(): Data { ... }
