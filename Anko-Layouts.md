@@ -418,7 +418,7 @@ Anko Support plugin is available for IntelliJ IDEA and Android Studio. It allows
 <table>
 <tr><td width="50px" align="center">:warning:</td>
 <td>
-<i>The Anko Preview plugin currently does not support Android Studio 2.2+ or IntelliJ IDEA 2016.3+.</i>
+<i>The Anko Support plugin is currently supported only in Android Studio 2.4+.</i>
 </td>
 </tr>
 </table>
