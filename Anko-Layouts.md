@@ -18,7 +18,7 @@
 	* [Instance shorthands](#instance-shorthands)
 	* [UI wrapper](#ui-wrapper)
 	* [Include tag](#include-tag)
-* [Anko Preview Plugin](#anko-preview-plugin)
+* [Anko Support Plugin](#anko-support-plugin)
     * [Installing Anko Support plugin](#installing-anko-support-plugin)
     * [Using the plugin](#using-the-plugin)
     * [XML to DSL Converter](#xml-to-dsl-converter)
