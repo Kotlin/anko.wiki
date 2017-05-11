@@ -146,7 +146,7 @@ If your project is not based on Gradle, just attach jars from the [jcenter repos
 
 In Anko, you don't need to inherit from any special classes: just use standard `Activity`, `Fragment`, `FragmentActivity` or whatever you want.
 
-First of all, import `org.jetbrains.anko.*` to use Anko Layout DSL in your classes.
+First of all, import `org.jetbrains.anko.*` to use Anko Layouts DSL in your classes.
 
 DSL is available in `onCreate()`:
 
@@ -461,4 +461,4 @@ Running make is required, so it could take some time before the image will be ac
 
 ### XML to DSL Converter
 
-The plugin also supports converting layouts from the XML format to Anko Layout code. Open an XML file and select "Code" → "Convert to Anko Layout DSL". You can convert several XML layout files simultaneously.
+The plugin also supports converting layouts from the XML format to Anko Layouts code. Open an XML file and select "Code" → "Convert to Anko Layouts DSL". You can convert several XML layout files simultaneously.
