@@ -1,11 +1,11 @@
 ## Contents
 
-* [Why Anko?](#why-anko)
+* [Why Anko Layouts?](#why-anko-layouts)
 	* [Why DSL?](#why-dsl)
 	* [Supporting existing code](#supporting-existing-code)
 	* [How it works](#how-it-works)
 	* [Is it extensible?](#is-it-extensible)
-* [Using Anko DSL in your project](#using-anko-dsl-in-your-project)
+* [Using Anko Layouts in your project](#using-anko-layouts-in-your-project)
 * [Understanding Anko](#understanding-anko)
 	* [Basics](#basics)
     * [AnkoComponent](#ankocomponent)
@@ -23,7 +23,7 @@
     * [Using the plugin](#using-the-plugin)
     * [XML to DSL Converter](#xml-to-dsl-converter)
 
-## Why Anko?
+## Why Anko Layouts?
 
 ### Why DSL?
 
@@ -118,7 +118,7 @@ public inline fun ViewManager.mapView(theme: Int = 0, init: MapView.() -> Unit):
 }
 ```
 
-## Using Anko DSL in your project
+## Using Anko Layouts in your project
 
 Basically, all you have to do is to add some compile dependencies:
 
@@ -146,7 +146,7 @@ If your project is not based on Gradle, just attach jars from the [jcenter repos
 
 In Anko, you don't need to inherit from any special classes: just use standard `Activity`, `Fragment`, `FragmentActivity` or whatever you want.
 
-First of all, import `org.jetbrains.anko.*` to use Anko DSL in your classes.
+First of all, import `org.jetbrains.anko.*` to use Anko Layout DSL in your classes.
 
 DSL is available in `onCreate()`:
 
@@ -455,10 +455,10 @@ class MyActivityUI : AnkoComponent<MyActivity> {
 }
 ```
 
-Put the cursor somewhere inside the `MyActivityUI` declaration, open the *Anko DSL Preview* tool window ("View" → "Tool Windows" → "Anko DSL Preview") and press *Refresh*.
+Put the cursor somewhere inside the `MyActivityUI` declaration, open the *Anko Layout Preview* tool window ("View" → "Tool Windows" → "Anko Layout Preview") and press *Refresh*.
 
 Running make is required, so it could take some time before the image will be actually shown.
 
 ### XML to DSL Converter
 
-The plugin also supports converting layouts from the XML format to Anko DSL code. Open an XML file and select "Code" → "Convert to Anko DSL". You can convert several XML layout files simultaneously.
+The plugin also supports converting layouts from the XML format to Anko Layout code. Open an XML file and select "Code" → "Convert to Anko Layout DSL". You can convert several XML layout files simultaneously.
