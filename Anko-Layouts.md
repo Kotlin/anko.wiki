@@ -120,25 +120,21 @@ public inline fun ViewManager.mapView(theme: Int = 0, init: MapView.() -> Unit):
 
 ## Using Anko Layouts in your project
 
-Basically, all you have to do is to add some compile dependencies:
+Include these library dependencies:
 
 ```gradle
 dependencies {
-    // The base DSL for the platform. sdk19, 21, 23, 25 are also available
-    compile "org.jetbrains.anko:anko-sdk15:$anko_version"
-    
-    // Provides listener helpers with coroutines support
-    compile "org.jetbrains.anko:anko-sdk15-coroutines:$anko_version"
-
-    // DSL support for the support-v4 and appcompat-v7 packages.
-    compile "org.jetbrains.anko:anko-support-v4:$anko_version"
+    // Anko Layouts
+    compile "org.jetbrains.anko:anko-sdk25:$anko_version" // sdk15, sdk19, sdk21, sdk23 are also available
     compile "org.jetbrains.anko:anko-appcompat-v7:$anko_version"
+
+    // Coroutine listeners for Anko Layouts
+    compile "org.jetbrains.anko:anko-sdk25-coroutines:$anko_version"
+    compile "org.jetbrains.anko:anko-appcompat-v7-couroutines:$anko_version"
 }
 ```
 
-All dependencies transitively include `anko-common` artifact so you don't need to add it manually.
-
-If your project is not based on Gradle, just attach jars from the [jcenter repository](https://jcenter.bintray.com/org/jetbrains/anko/) as project library dependencies and that's it.
+Please read the [Gradle-based project](https://github.com/Kotlin/anko#gradle-based-project) section for the detailed information.
 
 ## Understanding Anko
 
