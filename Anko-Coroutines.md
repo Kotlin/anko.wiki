@@ -19,7 +19,7 @@ dependencies {
 
 ## `asReference()`
 
-If your asynchronous API does not support cancellation, your coroutine may be suspended for indefinite time period. As a coroutine holds the strong references to captured objects, capturing the instance of `Activity` or `Fragment` instance may cause a memory leak.
+If your asynchronous API does not support cancellation, your coroutine may be suspended for an indefinite time period. As a coroutine holds the strong references to captured objects, capturing the instance of `Activity` or `Fragment` instance may cause a memory leak.
 
 Use `asReference()` in such cases instead of the direct capturing:
 
@@ -27,19 +27,19 @@ Use `asReference()` in such cases instead of the direct capturing:
 suspend fun getData(): Data { ... }
 
 class MyActivity : Activity() {
-	fun loadAndShowData() {
-		// Ref<T> uses the WeakReference under the hood
-		val ref: Ref<MyActivity> = this.asReference()
+    fun loadAndShowData() {
+	// Ref<T> uses the WeakReference under the hood
+	val ref: Ref<MyActivity> = this.asReference()
 
-		async(UI) {
-			val data = getData()
+	async(UI) {
+	    val data = getData()
 			
-			// Use ref() instead of this@MyActivity
-			ref().showData()
-		}
+	    // Use ref() instead of this@MyActivity
+	    ref().showData()
 	}
+    }
 
-	fun showData(data: Data) { ... }
+    fun showData(data: Data) { ... }
 }
 ```
 
