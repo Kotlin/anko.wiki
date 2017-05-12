@@ -6,11 +6,11 @@
 
 ## Using `AnkoLogger` in your project
 
-`AnkoLogger` is inside the `anko-common` artifact. Add it as a dependency to your `build.gradle`:
+`AnkoLogger` is inside the `anko-commons` artifact. Add it as a dependency to your `build.gradle`:
 
 ```groovy
 dependencies {
-    compile "org.jetbrains.anko:anko-common:$anko_version"
+    compile "org.jetbrains.anko:anko-commons:$anko_version"
 }
 ```
 
