@@ -1,8 +1,8 @@
-Below are the helpers that are not a part of any specific Anko subsystem.  
+Below are the helpers that are not part of any specific Anko subsystem.  
 
 ## Contents
 
-* [Using helpes in your project](#using-helpers-in-your-project)
+* [Using helpers in your project](#using-helpers-in-your-project)
 * [Colors](#colors)
 * [Dimensions](#dimensions)
 * [`applyRecursively()`](#apply-recursively)
