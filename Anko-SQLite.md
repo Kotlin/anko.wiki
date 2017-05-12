@@ -1,6 +1,6 @@
-Have you ever been tired of parsing SQLite query results using Android cursors? You have to write lots of boilerplate code just to parse query result rows, and enclose it countless `try..finally` blocks to properly close all opened resources.
+Have you ever been tired of parsing SQLite query results using Android cursors? You have to write lots of boilerplate code just to parse query result rows, and enclose it in countless `try..finally` blocks to properly close all opened resources.
 
-Anko provides lots of extension functions to simplify communication with SQLite database.
+Anko provides lots of extension functions to simplify working with SQLite databases.
 
 ## Contents
 
@@ -26,9 +26,9 @@ dependencies {
 }
 ```
 
-## Accessing database
+## Accessing the database
 
-If you use `SQLiteOpenHelper`, you generally call `getReadableDatabase()` or `getWritableDatabase()` (result is actually the same in production code), but then you must be sure to call the `close()` method on the received `SQLiteDatabase`. Also, you have to cache the helper class somewhere, and if you use it from several threads, you must be aware of the concurrent access. All this is pretty tough. That is why Android developers not really keen on default SQLite API and prefer to use fairly expensive wrappers such as ORMs instead.
+If you use `SQLiteOpenHelper`, you generally call `getReadableDatabase()` or `getWritableDatabase()` (result is actually the same in production code), but then you must be sure to call the `close()` method on the received `SQLiteDatabase`. Also, you have to cache the helper class somewhere, and if you use it from several threads, you must be aware of the concurrent access. All this is pretty tough. That is why Android developers are not really keen on default SQLite API and prefer to use fairly expensive wrappers such as ORMs instead.
 
 Anko provides a special class `ManagedSQLiteOpenHelper` that seamlessly replaces the default one. That's how you can use it:
 
@@ -73,7 +73,7 @@ database.use {
 }
 ```
 
-The database will be closed for sure after executing all code inside `{}`.
+The database will definitely be closed after executing all code inside `{}`.
 
 Asynchronous call example:
 
@@ -100,7 +100,7 @@ class SomeActivity : Activity() {
 
 ## Creating and dropping tables
 
-With Anko you can easily create new tables and drop existing. The syntax is straightforward.
+With Anko you can easily create new tables and drop existing ones. The syntax is straightforward.
 
 ```kotlin
 database.use {
@@ -113,7 +113,7 @@ database.use {
 
 In SQLite, there are five main types: `NULL`, `INTEGER`, `REAL`, `TEXT` and `BLOB`. But each column may have some modifiers like `PRIMARY KEY` or `UNIQUE`. You can append such modifiers with "adding" them to the primary type name.
 
-To drop table, use the `dropTable` function:
+To drop a table, use the `dropTable` function:
 
 ```kotlin
 dropTable("User", true)
@@ -131,7 +131,7 @@ values.put("email", "user@domain.org")
 db.insert("User", null, values)
 ```
 
-Anko lets you to eliminate such ceremonies by passing values directly as arguments for the `insert()` function:
+Anko lets you eliminate such ceremonies by passing values directly as arguments for the `insert()` function:
 
 ```kotlin
 db.insert("User", 
@@ -152,7 +152,7 @@ database.use {
 }
 ```
 
-Functions `insertOrThrow()`, `replace()`, `replaceOrThrow()` are also exist and have the similar semantics.
+Functions `insertOrThrow()`, `replace()`, `replaceOrThrow()` also exist and have the similar semantics.
 
 ## Querying data
 
@@ -186,7 +186,7 @@ Here, `{userId}` part will be replaced with `42` and `{userName}` — with `'Joh
 
 `whereSimple` function accepts arguments of `String` type. It works the same as [`query()`](http://developer.android.com/reference/android/database/sqlite/SQLiteDatabase.html#query(java.lang.String,%20java.lang.String[],%20java.lang.String,%20java.lang.String[],%20java.lang.String,%20java.lang.String,%20java.lang.String)) from `SQLiteDatabase` (question marks `?` will be replaced with actual values from arguments).
 
-How can we execute the query? Using `exec()` function. It accepts an extension function which type is `Cursor.() -> T`. It simply launches the received extension function and then closes `Cursor` so you don't need to do it by yourself:
+How can we execute the query? Using the `exec()` function. It accepts an extension function with the type of `Cursor.() -> T`. It simply launches the received extension function and then closes `Cursor` so you don't need to do it by yourself:
 
 ```kotlin
 db.select("User", "email").exec {
@@ -194,9 +194,9 @@ db.select("User", "email").exec {
 }
 ```
 
-## Parsing query result
+## Parsing query results
 
-So we have some `Cursor`, and how can we parse it into regular classes? Anko provides functions `parseSingle`, `parseOpt` and `parseList` to do it much more easier.
+So we have some `Cursor`, and how can we parse it into regular classes? Anko provides functions `parseSingle`, `parseOpt` and `parseList` to do it much more easily.
 
 Method                                | Description
 --------------------------------------|---------- 
@@ -258,7 +258,7 @@ class MyRowParser : RowParser<Triple<Int, String, String>> {
 }
 ```
 
-Well, now we have three explicit checkcasts in our code. Let's get rid of them by using the `rowParser` function:
+Well, now we have three explicit casts in our code. Let's get rid of them by using the `rowParser` function:
 
 ```kotlin
 val parser = rowParser { id: Int, name: String, email: String ->
@@ -266,15 +266,15 @@ val parser = rowParser { id: Int, name: String, email: String ->
 }
 ```
 
-And that's it! `rowParser` makes all class casts under the hood and you can name the lambda parameters as you want.
+And that's it! `rowParser` makes all casts under the hood and you can name the lambda parameters as you want.
 
 ## Cursor streams
 
-Anko provides a way to access SQLite `Cursor` in functional way. Just call `cursor.asSequence()` or `cursor.asMapSequence()` extension functions to get a sequence or rows. Do not forget to close a `Cursor` :)
+Anko provides a way to access SQLite `Cursor` in a functional way. Just call `cursor.asSequence()` or `cursor.asMapSequence()` extension functions to get a sequence of rows. Do not forget to close the `Cursor` :)
 
 ## Updating values
 
-Let's give the new name to one of our users:
+Let's give a new name to one of our users:
 
 ```kotlin
 update("User", "name" to "Alice")
@@ -282,7 +282,7 @@ update("User", "name" to "Alice")
     .exec()
 ```
 
-Update also contains `whereSimple()` function in case you want to provide query in a traditional way:
+Update also has a `whereSimple()` method in case you want to provide the query in a traditional way:
 
 ```kotlin
 update("User", "name" to "Alice")
