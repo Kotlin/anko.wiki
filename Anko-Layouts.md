@@ -91,9 +91,9 @@ Short answer: **yes**.
 For example, you might want to use a `MapView` in the DSL. Then just write this in any Kotlin file from where you could import it:
 
 ```kotlin
-public inline fun ViewManager.mapView() = mapView(theme = 0) {}
+inline fun ViewManager.mapView() = mapView(theme = 0) {}
 
-public inline fun ViewManager.mapView(init: MapView.() -> Unit): MapView {
+inline fun ViewManager.mapView(init: MapView.() -> Unit): MapView {
     return ankoView({ MapView(it) }, theme = 0, init)
 }
 ```
@@ -108,13 +108,13 @@ frameLayout {
 }
 ```
 
-If you want your users to be able to apply the custom theme, write also this:
+If you want your users to be able to apply a custom theme, write also this:
 
 ```kotlin
-public inline fun ViewManager.mapView(theme: Int = 0) = mapView(theme) {}
+inline fun ViewManager.mapView(theme: Int = 0) = mapView(theme) {}
 
-public inline fun ViewManager.mapView(theme: Int = 0, init: MapView.() -> Unit): MapView {
-	return ankoView({ MapView(it) }, theme, init)
+inline fun ViewManager.mapView(theme: Int = 0, init: MapView.() -> Unit): MapView {
+    return ankoView({ MapView(it) }, theme, init)
 }
 ```
 
@@ -177,7 +177,7 @@ override fun onCreate(savedInstanceState: Bundle?) {
 
 `hint` and `textSize` are [synthetic extension properties](https://kotlinlang.org/docs/reference/java-interop.html#getters-and-setters) bound to JavaBean-style getters and setters, `padding` is an [extension property](http://kotlinlang.org/docs/reference/extensions.html#extension-properties) from Anko. Either of these exists for almost all `View` attributes allowing you to write `text = "Some text"` instead of `setText("Some text")`.
 
-`verticalLayout` (a `LinearLayout` but already with a `LinearLayout.VERTICAL` orientation), `editText` and `button` are [extension functions](http://kotlinlang.org/docs/reference/extensions.html) that constructs the new `View` instance and adds it to the parent. We will reference such functions as *blocks*.
+`verticalLayout` (a `LinearLayout` but already with a `LinearLayout.VERTICAL` orientation), `editText` and `button` are [extension functions](http://kotlinlang.org/docs/reference/extensions.html) that construct the new `View` instances and add them to the parent. We will reference such functions as *blocks*.
 
 Blocks exist for almost every `View` in Android framework, and they work in `Activities`, `Fragments` (both default and that from `android.support` package) and even for `Context`. For example, if you have an `AnkoContext` instance, you can write blocks like this:
 
@@ -232,7 +232,7 @@ Anko provides "themeable" versions of blocks, including helper blocks:
 
 ```kotlin
 verticalLayout {
-	themedButton("Ok", theme = R.style.myTheme)
+    themedButton("Ok", theme = R.style.myTheme)
 }
 ```
 
@@ -286,7 +286,7 @@ relativeLayout {
 
 ### Listeners
 
-Anko has listener helpers that seamlessly supports coroutines. You can write asynchronous code right inside your listeners!
+Anko has listener helpers that seamlessly support coroutines. You can write asynchronous code right inside your listeners!
 
 ```kotlin
 button("Login") {
@@ -303,8 +303,8 @@ It is nearly the same as this:
 button.setOnClickListener(object : OnClickListener {
     override fun onClick(v: View) {
     	launch(UI) {
-    		val user = myRetrofitService.getUser().await()
-        	showUser(user)
+    	    val user = myRetrofitService.getUser().await()
+            showUser(user)
     	}
     }
 })
@@ -313,7 +313,7 @@ button.setOnClickListener(object : OnClickListener {
 Anko is very helpful when you have listeners with lots of methods. Consider the following code written without using Anko:
 
 ```kotlin
-seekBar.setOnSeekBarChangeListener(object: OnSeekBarChangeListener {
+seekBar.setOnSeekBarChangeListener(object : OnSeekBarChangeListener {
     override fun onProgressChanged(seekBar: SeekBar, progress: Int, fromUser: Boolean) {
         // Something
     }
@@ -338,11 +338,11 @@ seekBar {
 }
 ```
 
-If you set `onProgressChanged()` and `onStartTrackingTouch()` for the same `View`, these two "partially defined" listeners will be merged. For the same listener method, last wins.
+If you set `onProgressChanged()` and `onStartTrackingTouch()` for the same `View`, these two "partially defined" listeners will be merged. For the same listener method, the last one wins.
 
 ### Custom coroutine context
 
-You can pass the custom coroutine context to the listener helpers:
+You can pass a custom coroutine context to the listener helpers:
 
 ```kotlin
 button("Login") {
@@ -369,10 +369,10 @@ Note that the property name is not the same: instead of `text`, `hint`, `image`,
 </tr>
 </table>
 
-### Instance shorthands
+### Instance shorthand notation
 
 Sometimes you need to pass a `Context` instance to some Android SDK method from your `Activity` code.
-Usually, you can just use `this`, but what if you're inside the inner class? You would probably write `SomeActivity.this` in case of Java
+Usually, you can just use `this`, but what if you're inside an inner class? You would probably write `SomeActivity.this` in case of Java
 and `this@SomeActivity` if you're writing in Kotlin.
 
 With Anko you can just write `ctx`. It is an extension property which works both inside `Activity` and `Service` and is even
@@ -425,7 +425,7 @@ Anko Support plugin is available for IntelliJ IDEA and Android Studio. It allows
 
 ### Installing Anko Support plugin
 
-You can download Anko Preview plugin [here](https://plugins.jetbrains.com/update/index?pr=&updateId=19242).
+You can download the Anko Support plugin [here](https://plugins.jetbrains.com/update/index?pr=&updateId=19242).
 
 ### Using the plugin
 
@@ -453,7 +453,7 @@ class MyActivityUI : AnkoComponent<MyActivity> {
 
 Put the cursor somewhere inside the `MyActivityUI` declaration, open the *Anko Layout Preview* tool window ("View" → "Tool Windows" → "Anko Layout Preview") and press *Refresh*.
 
-Running make is required, so it could take some time before the image will be actually shown.
+This requires building the project, so it could take some time before the image is actually shown.
 
 ### XML to DSL Converter
 
