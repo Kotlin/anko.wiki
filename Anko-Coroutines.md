@@ -52,12 +52,12 @@ fun getData(): Data { ... }
 fun showData(data: Data) { ... }
 
 async(UI) {
-	val data: Deferred<Data> = bg {
-		// Runs on the background
-		getData()
-	}
+    val data: Deferred<Data> = bg {
+	// Runs in background
+	getData()
+    }
 
-	// This code is executed on the UI thread
-	showData(data.await())
+    // This code is executed on the UI thread
+    showData(data.await())
 }
 ```
