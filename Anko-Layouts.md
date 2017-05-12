@@ -15,7 +15,7 @@
 	* [Listeners](#listeners)
     * [Custom coroutine context](#custom-coroutine-context)
 	* [Using resource identifiers](#using-resource-identifiers)
-	* [Instance shorthands](#instance-shorthands)
+	* [Instance shorthand notation](#instance-shorthand-notation)
 	* [UI wrapper](#ui-wrapper)
 	* [Include tag](#include-tag)
 * [Anko Support Plugin](#anko-support-plugin)
