@@ -10,7 +10,7 @@
 **1.** Make a clone of the Anko repository:
 
 ```bash
-git clone git://github.com/JetBrains/anko.git && cd anko
+git clone git://github.com/kotlin/anko.git && cd anko
 ```
 
 **2.** Fetch the required dependencies (usually takes several minutes):
