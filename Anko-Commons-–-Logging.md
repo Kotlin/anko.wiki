@@ -16,7 +16,7 @@ dependencies {
 
 ## Trait-like style
 
-Android SDK provides `android.util.Log` class which has some logging methods. Usage is pretty straightforward though the methods require you to pass a `tag` argument. You can eliminate this with using `AnkoLogger` trait-like interface:
+Android SDK provides [`android.util.Log`](https://developer.android.com/reference/android/util/Log.html) class with some logging methods. Usage is pretty straightforward though the methods require you to pass a `tag` argument. You can eliminate this with using `AnkoLogger` trait-like interface:
 
 ```kotlin
 class SomeActivity : Activity(), AnkoLogger {
@@ -54,11 +54,11 @@ You can also use `AnkoLogger` as a plain object.
 
 ```kotlin
 class SomeActivity : Activity() {
-	private val log = AnkoLogger<SomeActivity>(this)
-	private val logWithASpecifigTag = AnkoLogger("my_tag")
+    private val log = AnkoLogger<SomeActivity>(this)
+    private val logWithASpecifigTag = AnkoLogger("my_tag")
 
-	private fun someMethod() {
-		log.warning("Big brother is watching you!")
-	}
+    private fun someMethod() {
+        log.warning("Big brother is watching you!")
+    }
 }
 ```
