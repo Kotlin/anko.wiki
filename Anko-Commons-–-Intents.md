@@ -6,11 +6,11 @@
 
 ## Using Anko `Intent` helpers in your project
 
-Intent helpers are inside the `anko-common` artifact. Add it as a dependency to your `build.gradle`:
+Intent helpers are inside the `anko-commons` artifact. Add it as a dependency to your `build.gradle`:
 
 ```groovy
 dependencies {
-    compile "org.jetbrains.anko:anko-common:$anko_version"
+    compile "org.jetbrains.anko:anko-commons:$anko_version"
 }
 ```
 ## `Intent` builder functions
