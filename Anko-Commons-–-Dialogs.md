@@ -18,7 +18,7 @@ dependencies {
 
 ## Toasts
 
-Simply shows the [Toast](https://developer.android.com/guide/topics/ui/notifiers/toasts.html) message.
+Simply shows a [Toast](https://developer.android.com/guide/topics/ui/notifiers/toasts.html) message.
 
 ```kotlin
 toast("Hi there!")
@@ -45,7 +45,7 @@ alert(Appcompat, "Some text message").show()
 
 `Android` and `Appcompat` dialog factories are included by default, but you can create your custom factories by implementing the `AlertBuilderFactory` interface.
 
-`alert()` functions seamlessly support DSL as custom views:
+`alert()` functions seamlessly support Anko layouts as custom views:
 
 ```kotlin
 alert {
@@ -57,7 +57,7 @@ alert {
 
 ## Selectors
 
-`selectors()` show the alert dialog with the text items list.
+`selector()` shows an alert dialog with a list of text items:
 
 ```kotlin
 val countries = listOf("Russia", "USA", "Japan", "Australia")
@@ -68,10 +68,10 @@ selector("Where are you from?", countries) { i ->
 
 ## Progress dialogs
 
-`progressDialog()` creates and shows the [progress dialog].
+`progressDialog()` creates and shows a [progress dialog](https://developer.android.com/reference/android/app/ProgressDialog.html).
 
 ```kotlin
-val dialog = progessDialog(message = "Please wait a bit…", title = "Fetching data")
+val dialog = progressDialog(message = "Please wait a bit…", title = "Fetching data")
 ```
 
-Indeterminate progress dialog is also available (see `indeterminateProgressDialog()`).
+An indeterminate progress dialog is also available (see `indeterminateProgressDialog()`).
