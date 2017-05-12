@@ -1,12 +1,21 @@
 Below are the helpers that are not a part of any specific Anko subsystem.  
-They all are inside the `anko-common` artifact.
 
 ## Contents
 
+* [Using helpes in your project](#using-helpers-in-your-project)
 * [Colors](#colors)
 * [Dimensions](#dimensions)
 * [`applyRecursively()`](#apply-recursively)
 
+## Using helpers in your project
+
+All helpers are inside the `anko-commons` artifact. Add it as a dependency to your `build.gradle`:
+
+```groovy
+dependencies {
+    compile "org.jetbrains.anko:anko-commons:$anko_version"
+}
+```
 
 ## Colors
 
