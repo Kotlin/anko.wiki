@@ -55,7 +55,7 @@ You can also use `AnkoLogger` as a plain object.
 ```kotlin
 class SomeActivity : Activity() {
     private val log = AnkoLogger<SomeActivity>(this)
-    private val logWithASpecifigTag = AnkoLogger("my_tag")
+    private val logWithASpecificTag = AnkoLogger("my_tag")
 
     private fun someMethod() {
         log.warning("Big brother is watching you!")
