@@ -61,7 +61,7 @@ alert {
 
 ```kotlin
 val countries = listOf("Russia", "USA", "Japan", "Australia")
-selector("Where are you from?", countries) { i ->
+selector("Where are you from?", countries) { dialogInterface, i ->
     toast("So you're living in ${countries[i]}, right?")
 }
 ```
