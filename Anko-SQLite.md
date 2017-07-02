@@ -134,16 +134,6 @@ db.insert("User", null, values)
 Anko lets you eliminate such ceremonies by passing values directly as arguments for the `insert()` function:
 
 ```kotlin
-db.insert("User", 
-    "id" to 42,
-    "name" to "John",
-    "email" to "user@domain.org"
-)
-```
-
-or from within `database.use` as:
-
-```kotlin
 database.use {
     insert("User", 
         "id" to 42,
