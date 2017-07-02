@@ -125,8 +125,7 @@ Usually, you need a `ContentValues` instance to insert a row into the table. Her
 
 ```kotlin
 val values = ContentValues()
-values.put("id", 5)
-values.put("name", "John Smith")
+values.put("name", "John")
 values.put("email", "user@domain.org")
 db.insert("User", null, values)
 ```
@@ -136,7 +135,6 @@ Anko lets you eliminate such ceremonies by passing values directly as arguments 
 ```kotlin
 database.use {
     insert("User", 
-        "id" to 42,
         "name" to "John",
         "email" to "user@domain.org"
 }
