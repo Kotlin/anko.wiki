@@ -127,7 +127,7 @@ Usually, you need a `ContentValues` instance to insert a row into the table. Her
 val values = ContentValues()
 values.put("name", "John")
 values.put("email", "user@domain.org")
-db.insert("User", null, values)
+database.insert("User", null, values)
 ```
 
 Anko lets you eliminate such ceremonies by passing values directly as arguments for the `insert()` function:
@@ -145,7 +145,7 @@ Functions `insertOrThrow()`, `replace()`, `replaceOrThrow()` also exist and have
 ## Querying data
 
 Anko provides a convenient query builder. It may be created with
-`db.select(tableName, vararg columns)` where `db` is an instance of `SQLiteDatabase`.
+`database.select(tableName, vararg columns)` where `database` is an instance of `SQLiteDatabase`.
 
 Method                                | Description
 --------------------------------------|---------- 
@@ -164,7 +164,7 @@ Method                                | Description
 Functions marked with :star: parse its arguments in a special way. They allow you to provide values in any order and support escaping seamlessly.
 
 ```kotlin
-db.select("User", "name")
+database.select("User", "name")
     .whereArgs("(_id > {userId}) and (name = {userName})",
         "userName" to "John",
         "userId" to 42)
@@ -177,7 +177,7 @@ Here, `{userId}` part will be replaced with `42` and `{userName}` — with `'Joh
 How can we execute the query? Using the `exec()` function. It accepts an extension function with the type of `Cursor.() -> T`. It simply launches the received extension function and then closes `Cursor` so you don't need to do it by yourself:
 
 ```kotlin
-db.select("User", "email").exec {
+database.select("User", "email").exec {
 	// Doing some stuff with emails
 }
 ```
@@ -232,7 +232,7 @@ val rowParser = classParser<Person>()
 
 For now, Anko **does not support** creating such parsers if the primary constructor has optional parameters. Also, note that constructor will be invoked using Java Reflection so writing a custom `RowParser` is more reasonable for huge data sets.
 
-If you are using Anko `db.select()` builder, you can directly call `parseSingle`, `parseOpt` or `parseList` on it and pass an appropriate parser.
+If you are using Anko `database.select()` builder, you can directly call `parseSingle`, `parseOpt` or `parseList` on it and pass an appropriate parser.
 
 ## Custom row parsers
 
