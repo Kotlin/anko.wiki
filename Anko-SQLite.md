@@ -48,7 +48,7 @@ class MyDatabaseOpenHelper(ctx: Context) : ManagedSQLiteOpenHelper(ctx, "MyDatab
 
     override fun onCreate(db: SQLiteDatabase) {
         // Here you create tables
-        db?.createTable("Customer", ifNotExists = true, 
+        db?.createTable("User", ifNotExists = true, 
                     "id" to INTEGER + PRIMARY_KEY + UNIQUE,
                     "name" to TEXT,
                     "photo" to BLOB)
@@ -104,7 +104,7 @@ With Anko you can easily create new tables and drop existing ones. The syntax is
 
 ```kotlin
 database.use {
-    createTable("Customer", true, 
+    createTable("User", true, 
         "id" to INTEGER + PRIMARY_KEY + UNIQUE,
         "name" to TEXT,
         "photo" to BLOB)
