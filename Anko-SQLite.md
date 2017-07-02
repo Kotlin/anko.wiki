@@ -48,7 +48,7 @@ class MyDatabaseOpenHelper(ctx: Context) : ManagedSQLiteOpenHelper(ctx, "MyDatab
 
     override fun onCreate(db: SQLiteDatabase) {
         // Here you create tables
-        db?.createTable("User", ifNotExists = true, 
+        db?.createTable("User", true, 
                     "id" to INTEGER + PRIMARY_KEY,
                     "name" to TEXT,
                     "photo" to BLOB)
@@ -136,7 +136,7 @@ Anko lets you eliminate such ceremonies by passing values directly as arguments 
 database.use {
     insert("User", 
         "name" to "John",
-        "email" to "user@domain.org"
+        "email" to "user@domain.org")
 }
 ```
 
