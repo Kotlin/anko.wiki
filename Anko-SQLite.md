@@ -105,13 +105,13 @@ With Anko you can easily create new tables and drop existing ones. The syntax is
 ```kotlin
 database.use {
     createTable("User", true, 
-        "id" to INTEGER + PRIMARY_KEY + UNIQUE,
+        "id" to INTEGER + PRIMARY_KEY,
         "name" to TEXT,
         "photo" to BLOB)
 }
 ```
 
-In SQLite, there are five main types: `NULL`, `INTEGER`, `REAL`, `TEXT` and `BLOB`. But each column may have some modifiers like `PRIMARY KEY` or `UNIQUE`. You can append such modifiers with "adding" them to the primary type name.
+In SQLite, there are five main types: `NULL`, `INTEGER`, `REAL`, `TEXT` and `BLOB`. But each column may have some modifiers like `PRIMARY KEY`. You can append such modifiers with "adding" them to the primary type name.
 
 To drop a table, use the `dropTable` function:
 
