@@ -191,7 +191,7 @@ val name: EditText = with(ankoContext) {
 
 ### AnkoComponent
 
-Although you can use the DSL directly (in `onCreate()` or everywhere else), without creating any extra classes, it is often convenient to have UI in the separate class. If you use the provided `AnkoComponent` interface, you also you get a DSL [layout preview](doc/PREVIEW.md) feature for free.
+Although you can use the DSL directly (in `onCreate()` or everywhere else), without creating any extra classes, it is often convenient to have UI in the separate class. If you use the provided `AnkoComponent` interface, you also you get a DSL [layout preview](../../blob/master/doc/preview.png) feature for free.
 
 ```kotlin
 class MyActivity : AppCompatActivity() {
