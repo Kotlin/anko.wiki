@@ -134,6 +134,8 @@ db.insert("User", null, values)
 Anko lets you eliminate such ceremonies by passing values directly as arguments for the `insert()` function:
 
 ```kotlin
+// Where db is an SQLiteDatabase
+// eg: val db = database.writeableDatabase
 db.insert("User", 
     "id" to 42,
     "name" to "John",
