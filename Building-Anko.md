@@ -4,6 +4,7 @@
 * IntelliJ IDEA 2016.3+
 * Maven
 * Gradle
+* Ant w/Ant-Contrib
 
 ## Build process
 
