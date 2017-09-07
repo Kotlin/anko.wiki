@@ -23,7 +23,7 @@ Simply shows a [Toast](https://developer.android.com/guide/topics/ui/notifiers/t
 ```kotlin
 toast("Hi there!")
 toast(R.string.message)
-longToast("Wow, such a duration")
+longToast("Wow, such duration")
 ```
 
 ## Alerts
