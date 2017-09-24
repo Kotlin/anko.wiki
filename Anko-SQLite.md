@@ -9,7 +9,7 @@ Anko provides lots of extension functions to simplify working with SQLite databa
 * [Creating and dropping tables](#creating-and-dropping-tables)
 * [Inserting data](#inserting-data)
 * [Querying data](#querying-data)
-* [Parsing query result](#parsing-query-result)
+* [Parsing query results](#parsing-query-results)
 * [Custom row parsers](#custom-row-parsers)
 * [Cursor streams](#cursor-streams)
 * [Updating values](#updating-values)
