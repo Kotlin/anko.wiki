@@ -2,6 +2,7 @@
 
 * [Using Anko Dialogs in your project](#using-anko-dialogs-in-your-project)
 * [Toasts](#toasts)
+* [SnackBars](#snackbars)
 * [Alerts](#alerts)
 * [Selectors](#selectors)
 * [Progress dialogs](#progress-dialogs)
@@ -13,6 +14,7 @@ Dialog helpers are inside the `anko-commons` artifact. Add it as a dependency to
 ```groovy
 dependencies {
     compile "org.jetbrains.anko:anko-commons:$anko_version"
+    compile "org.jetbrains.anko:anko-design:$anko_version" // For SnackBars
 }
 ```
 
@@ -24,6 +26,17 @@ Simply shows a [Toast](https://developer.android.com/guide/topics/ui/notifiers/t
 toast("Hi there!")
 toast(R.string.message)
 longToast("Wow, such duration")
+```
+
+## SnackBars
+
+Simply shows a [SnackBar](https://developer.android.com/reference/android/support/design/widget/Snackbar.html) message.
+
+```kotlin
+snackbar(view, "Hi there!")
+snackbar(view, R.string.message)
+longSnackbar(view, "Wow, such duration")
+snackbar(view, "Action, reaction", "Click me!") { doStuff() }
 ```
 
 ## Alerts
