@@ -1,7 +1,7 @@
 ## Contents
 
 * [Why Anko Layouts?](#why-anko-layouts)
-	* [Why DSL?](#why-dsl)
+	* [Why a DSL?](#why-a-dsl)
 	* [Supporting existing code](#supporting-existing-code)
 	* [How it works](#how-it-works)
 	* [Is it extensible?](#is-it-extensible)
@@ -25,7 +25,7 @@
 
 ## Why Anko Layouts?
 
-### Why DSL?
+### Why a DSL?
 
 By default, UI in Android is written using XML. That is inconvenient in the following ways:
 
