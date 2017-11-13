@@ -48,7 +48,7 @@ class MyDatabaseOpenHelper(ctx: Context) : ManagedSQLiteOpenHelper(ctx, "MyDatab
 
     override fun onCreate(db: SQLiteDatabase) {
         // Here you create tables
-        db.createTable("Customer", ifNotExists = true, 
+        db.createTable("Customer", true, 
                     "id" to INTEGER + PRIMARY_KEY + UNIQUE,
                     "name" to TEXT,
                     "photo" to BLOB)
