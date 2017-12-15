@@ -151,6 +151,7 @@ database.use {
         "id" to 42,
         "name" to "John",
         "email" to "user@domain.org"
+   )
 }
 ```
 Please note, in the above example `database` is a database helper instance, and `db` is a `SQLiteDatabase` object
