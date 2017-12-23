@@ -1,12 +1,14 @@
 ## Contents
 * [General](#general)
-	* [lparams](#lparams)
+	* [Layout params (lparams)](#layoutparams)
 * [Listeners](#listeners)
 * [Types](#types)
 	* [CheckBox](#checkbox)
 	* [Button](#button)
 	* [ListView](#listview)
+	* [TextView](#textview)
 	* [EditText](#edittext)
+	* [ImageView](#imageview)
 * [Layouts](#layouts)
 ## General
 First, some examples of real usage.
@@ -36,8 +38,8 @@ verticalLayout { //Start the Layout
 ```
 And then you can use buttonOne for reference this button.
 
-### lparams
-There is an important thing, customization of every component. This works with "lparams" option. This can be in any component (Button, Layout,...)
+### Layout Params
+There is an important thing, customization of every component. This works with ```lparams``` option. This can be in any component (Button, Layout,...) at the end of it. Example ```textView{...}.lparams(width=matchParent){}```
 
 For example, you have a listView and you want to have matchParent width and height. With  lparams after definig a component, you can specify both. The lparams normally are width and height, but in case of a RelativeLayout, there is alignParentTop(), below()...
 ```kotlin
@@ -80,12 +82,12 @@ In listeners tu can put values directly, or code, or a function that returns a v
 
 Standard assumptions
 - On all clickable things you can use ```onClick{..}``` and ```setOnClickListener{..}```
-- On all text components you can use inside { } ```textSize = 16f``` and ```text="Text"```
+- On all text components you can use inside { } ```textSize = 16f```, ```text="Text"``` and ```textColor = Color.BLACK```
 - On all elements, you can assign padding in component{ } part with ```padding = dip(N)```
 - Every blocks have their "themed" variant using "theme" before name and selecting theme. Example ```themedButton("Ok", theme = R.style.myTheme)``` for button.
 
 ### Checkbox
-```
+```kotlin
 checkBox {
     text = "Text for checkbox"
     textSize = 18f
@@ -116,16 +118,33 @@ var view_list = listView {
 ```
 _In this code lparams its optional_
 
+### TextView
+A normal textView:
+```kotlin
+textView {
+    text = "This is a text"
+    textSize = Nf
+    textColor = Color.GREEN
+    textAlignment = View.TEXT_ALIGNMENT_CENTER //CENTER can be INHERIT GRAVITY TEXT_START TEXT_END VIEW_START VIEW_END
+}
+```
+
 ### EditText
 A normal editText will be some like that:
-```
+```kotlin
 editText {
     hint = "Placeholder of text"
     textSize = Nf
 }
 ```
 
-
+### ImageView
+To show an image with imageView, the easiest way:
+```kotlin
+imageView {
+    setImageResource(R.drawable.image)
+}
+```
 
 ## Layouts
 Layouts are defined with her name, creating a hierarchical structure for other blocks
