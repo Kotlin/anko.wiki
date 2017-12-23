@@ -138,6 +138,7 @@ verticalLayout {
         hint = "Edit this text"
     }.lparams(width = matchParent){}
 }
+```
 
 A more complex layout created. This is a verticalLayout that has inside a "linearLayout" for showing two buttons. Then, below, a listView that has all the remaining space (matchParent).
 ```kotlin
