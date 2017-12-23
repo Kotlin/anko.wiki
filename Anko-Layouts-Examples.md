@@ -149,13 +149,17 @@ imageView {
 ## Layouts
 Layouts are defined with her name, creating a hierarchical structure for other blocks
 Another thing has to be in consideration. If you want a "horizontalLayout", it's called "linearLayout" in DSL.
+In layouts, there are some elements that can be very useful to know
+- ```background=Color.parseColor("#F8F2F2")```: Sets a background color
+
 Some examples:
-Simple verticalLayout with a editText field
+Simple verticalLayout with a editText field and a rgb selected color background
 ```kotlin
 verticalLayout {
     editText {
         hint = "Edit this text"
     }.lparams(width = matchParent){}
+    background=Color.parseColor("#F8F2F2")
 }
 ```
 
