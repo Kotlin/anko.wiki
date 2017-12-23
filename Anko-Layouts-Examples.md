@@ -7,7 +7,7 @@
 	* [Button](#button)
 	* [ListView](#listview)
 	* [EditText](#edittext)
-
+* [Layouts](#layouts)
 ## General
 First, some examples of real usage.
 
@@ -61,9 +61,7 @@ Inside { } part you can specify:
 And more specifically:
 - horizontalMargin = dip(N) (And vertical, top, bottom, left, right)
 
-
 There are other things that can be specified inside component. We will see one by one.
-
 
 ## Listeners
 Anko have listeners prepared to use in code. There are different for distinct components, but there is some basics. Example with a checkbox. setOnClickListener works in other like buttons (Can be used onClick also in buttons instead this). setChecked is for checkboxes.
@@ -126,3 +124,31 @@ editText {
     textSize = Nf
 }
 ```
+
+
+
+## Layouts
+Layouts are defined with her name, creating a hierarchical structure for other blocks
+Another thing has to be in consideration. If you want a "horizontalLayout", it's called "linearLayout" in DSL.
+Some examples:
+Simple verticalLayout with a editText field
+```kotlin
+verticalLayout {
+    editText {
+        hint = "Edit this text"
+    }.lparams(width = matchParent){}
+}
+
+A more complex layout created. This is a verticalLayout that has inside a "linearLayout" for showing two buttons. Then, below, a listView that has all the remaining space (matchParent).
+```kotlin
+verticalLayout {
+    linearLayout {
+        button("One button")
+        button("Another button todos")
+    }
+    listView {
+    }.lparams(width = matchParent, height = matchParent) {  }
+}
+```
+
+You can use linearLayout, relativeLayout,verticalLayout,...
