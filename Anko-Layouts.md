@@ -415,17 +415,10 @@ include<TextView>(R.layout.textfield) {
 
 Anko Support plugin is available for IntelliJ IDEA and Android Studio. It allows you to preview `AnkoComponent` classes written with Anko directly in the IDE tool window.
 
-<table>
-<tr><td width="50px" align="center">:warning:</td>
-<td>
-<i>The Anko Support plugin is currently supported only in Android Studio 2.4+.</i>
-</td>
-</tr>
-</table>
 
 ### Installing Anko Support plugin
 
-You can download the Anko Support plugin [here](https://plugins.jetbrains.com/update/index?pr=&updateId=19242).
+You can download the Anko Support plugin [here](https://plugins.jetbrains.com/plugin/7734-anko-support).
 
 ### Using the plugin
 
