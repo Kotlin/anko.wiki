@@ -11,7 +11,7 @@ Add the `anko-coroutines` dependency to your `build.gradle`:
 
 ```groovy
 dependencies {
-    compile "org.jetbrains.anko:anko-coroutines:$anko_version"
+    implementation "org.jetbrains.anko:anko-coroutines:$anko_version"
 }
 ```
 
