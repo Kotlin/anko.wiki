@@ -35,7 +35,7 @@ class MyActivity : Activity() {
 	    val data = getData()
 			
 	    // Use ref() instead of this@MyActivity
-	    ref().showData()
+	    ref().showData(data)
 	}
     }
 
