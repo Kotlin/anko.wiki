@@ -28,15 +28,15 @@ suspend fun getData(): Data { ... }
 
 class MyActivity : Activity() {
     fun loadAndShowData() {
-	// Ref<T> uses the WeakReference under the hood
-	val ref: Ref<MyActivity> = this.asReference()
-
-	async(UI) {
-	    val data = getData()
-			
-	    // Use ref() instead of this@MyActivity
-	    ref().showData(data)
-	}
+		// Ref<T> uses the WeakReference under the hood
+		val ref: Ref<MyActivity> = this.asReference()
+	
+		async(UI) {
+		    val data = getData()
+				
+		    // Use ref() instead of this@MyActivity
+		    ref().showData(data)
+		}
     }
 
     fun showData(data: Data) { ... }
@@ -53,8 +53,8 @@ fun showData(data: Data) { ... }
 
 async(UI) {
     val data: Deferred<Data> = bg {
-	// Runs in background
-	getData()
+		// Runs in background
+		getData()
     }
 
     // This code is executed on the UI thread
