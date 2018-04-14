@@ -9,6 +9,7 @@ Anko provides lots of extension functions to simplify working with SQLite databa
 * [Creating and dropping tables](#creating-and-dropping-tables)
 * [Inserting data](#inserting-data)
 * [Querying data](#querying-data)
+* [Deleting data](#deleting-data)
 * [Parsing query results](#parsing-query-results)
 * [Custom row parsers](#custom-row-parsers)
 * [Cursor streams](#cursor-streams)
@@ -292,6 +293,14 @@ Update also has a `whereSimple()` method in case you want to provide the query i
 update("User", "name" to "Alice")
     .`whereSimple`("_id = ?", 42)
     .exec()
+```
+
+## Deleting Data
+
+Let's delete a row (notice the delete method doesn't have any `whereSimple()` method; instead you supply the query directly in the arguments):
+
+```kotlin
+val numRowsDeleted = delete("User", "_id = {userID}", "userID" to 37)
 ```
 
 ## Transactions
