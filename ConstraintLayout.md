@@ -71,8 +71,9 @@ constraintLayout {
     }
 }
 ```
-
 Take a look at more complex layout: [codelabs sample reimplemented with anko](https://github.com/4u7/constraint-layout/blob/master/constraint-layout-start/app/src/main/java/com/google/googleio/MainActivity.kt#L37).
+
+**⚠️Note:** *Each child view of ConstraintLayout must have a unique `id` otherwise, the layout may not work properly. Since built-in view state save/restore mechanism relies on stable ids, the best option is to define it through `ids.xml`. However one may prefer to use `View.generateViewId()`*
 
 ### Defining `lparams` for views
 
