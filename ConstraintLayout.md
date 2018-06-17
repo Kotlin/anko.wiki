@@ -7,6 +7,11 @@ It is based on `constraint-layout:1.1.0-beta4` so make sure you also have this d
 compile "com.android.support.constraint:constraint-layout:1.1.0-beta4"
 ```
 
+Required package is:
+```
+import org.jetbrains.anko.constraint.layout.constraintLayout
+```
+
 ## Usage
 
 You can configure constraints in two different ways, by defining `ConstraintSet` or by defining `lparams` for views like you do for other Anko layouts. The recommended way is to use `ConstraintSet`, since it was designed for defining constraints programmatically. 
