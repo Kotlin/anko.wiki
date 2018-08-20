@@ -1,10 +1,10 @@
 Since v0.10.4 there is a DSL for ConstraintLayout in Anko. To use it you should add this dependency to your build script:
 ```
-implementation"org.jetbrains.anko:anko-constraint-layout:$anko_version"
+implementation "org.jetbrains.anko:anko-constraint-layout:$anko_version"
 ```
 It is based on `constraint-layout:1.1.0-beta4` so make sure you also have this dependency:
 ```
-implementation"com.android.support.constraint:constraint-layout:1.1.0-beta4"
+implementation "com.android.support.constraint:constraint-layout:1.1.0-beta4"
 ```
 
 Required package is:
