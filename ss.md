@@ -1,7 +1,0 @@
-
-UI{
-
-textview{
-text="ssss"
-}
-}
