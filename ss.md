@@ -1,0 +1,7 @@
+
+UI{
+
+textview{
+text="ssss"
+}
+}
