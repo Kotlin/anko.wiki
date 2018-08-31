@@ -54,7 +54,7 @@ You can also use `AnkoLogger` as a plain object.
 
 ```kotlin
 class SomeActivity : Activity() {
-    private val log = AnkoLogger<SomeActivity>(this)
+    private val log = AnkoLogger(this.javaClass)
     private val logWithASpecificTag = AnkoLogger("my_tag")
 
     private fun someMethod() {
