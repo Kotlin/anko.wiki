@@ -33,10 +33,10 @@ longToast("Wow, such duration")
 Simply shows a [SnackBar](https://developer.android.com/reference/android/support/design/widget/Snackbar.html) message.
 
 ```kotlin
-snackbar(view, "Hi there!")
-snackbar(view, R.string.message)
-longSnackbar(view, "Wow, such duration")
-snackbar(view, "Action, reaction", "Click me!") { doStuff() }
+view.snackbar("Hi there!")
+view.snackbar(R.string.message)
+view.longSnackbar("Wow, such duration")
+view.snackbar("Action, reaction", "Click me!") { doStuff() }
 ```
 
 ## Alerts
