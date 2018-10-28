@@ -35,6 +35,13 @@ If you don't need to pass any flags, the solution is even easier:
 ```kotlin
 startActivity<SomeOtherActivity>("id" to 5)
 ```
+If you want to put more than one parameter, just split it with comma.
+```kotlin
+startActivity<SomeOtherActivity>(
+"id" to 5,
+"city" to "Denpasar"
+)
+```
 
 ## Useful `Intent` callers
 
