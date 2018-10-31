@@ -21,7 +21,7 @@ dependencies {
 
 If your asynchronous API does not support cancellation, your coroutine may be suspended for an indefinite time period. As a coroutine holds the strong references to captured objects, capturing the instance of `Activity` or `Fragment` instance may cause a memory leak.
 
-Use `asReference()` in such cases instead of the direct capturing:
+Use `asReference()` in such cases instead of the direct capturing. (Please note that Anko's method `async` is considered deprecated, so as to not conflict with the `kotlinx.coroutines` function by the same name. Use `doAsync` instead.)
 
 ```kotlin
 suspend fun getData(): Data { ... }
@@ -44,6 +44,8 @@ class MyActivity : Activity() {
 ```
 
 ## `bg()`
+
+Please note that the `bg` function is deprecated, as well as Anko's `async` function demonstrated in this example.
 
 You can easily execute your code on the background thread using `bg()`:
 
