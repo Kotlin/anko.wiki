@@ -45,7 +45,7 @@ class MyActivity : Activity() {
 
 ## `bg()`
 
-Please note that the `bg` function is deprecated, as well as Anko's `async` function demonstrated in this example.
+Please note that the `bg` function is deprecated, as well as Anko's `doAsync` function demonstrated in this example.
 
 You can easily execute your code on the background thread using `bg()`:
 
@@ -53,7 +53,7 @@ You can easily execute your code on the background thread using `bg()`:
 fun getData(): Data { ... }
 fun showData(data: Data) { ... }
 
-async(UI) {
+doAsync(UI) {
     val data: Deferred<Data> = bg {
 		// Runs in background
 		getData()
