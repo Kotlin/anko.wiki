@@ -1,1 +1,1 @@
-# lws is handsome
+# the footer can be edited please fix it -james
