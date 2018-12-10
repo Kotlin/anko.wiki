@@ -91,9 +91,7 @@ Short answer: **yes**.
 For example, you might want to use a `MapView` in the DSL. Then just write this in any Kotlin file from where you could import it:
 
 ```kotlin
-inline fun ViewManager.mapView() = mapView {}
-
-inline fun ViewManager.mapView(init: MapView.() -> Unit): MapView {
+inline fun ViewManager.mapView(init: MapView.() -> Unit = {}): MapView {
     return ankoView({ MapView(it) }, theme = 0, init = init)
 }
 ```
@@ -111,9 +109,7 @@ frameLayout {
 If you want your users to be able to apply a custom theme, write also this:
 
 ```kotlin
-inline fun ViewManager.mapView(theme: Int = 0) = mapView(theme) {}
-
-inline fun ViewManager.mapView(theme: Int = 0, init: MapView.() -> Unit): MapView {
+inline fun ViewManager.mapView(theme: Int = 0, init: MapView.() -> Unit = {}): MapView {
     return ankoView({ MapView(it) }, theme, init)
 }
 ```
