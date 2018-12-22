@@ -23,7 +23,7 @@ Add the `anko-sqlite` dependency to your `build.gradle`:
 
 ```groovy
 dependencies {
-    compile "org.jetbrains.anko:anko-sqlite:$anko_version"
+    implementation "org.jetbrains.anko:anko-sqlite:$anko_version"
 }
 ```
 
