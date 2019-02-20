@@ -23,7 +23,7 @@ verticalLayout { //Start a Layout (verticalLayout,linearLayout,relativeLayout...
 }
 ```
 
-In this other example, I use only a vertialLayout with a button:
+In this other example, I use only a verticalLayout with a button:
 ```kotlin
 verticalLayout { //Start the Layout
     button("Text of button")
@@ -36,12 +36,12 @@ verticalLayout { //Start the Layout
     var buttonOne = button("Text of button")
 }
 ```
-And then you can use buttonOne for reference this button.
+And then you can use buttonOne to reference this button.
 
 ### Layout Params
 There is an important thing, customization of every component. This works with ```lparams``` option. This can be in any component (Button, Layout,...) at the end of it. Example ```textView{...}.lparams(width=matchParent){}```
 
-For example, you have a listView and you want to have matchParent width and height. With  lparams after definig a component, you can specify both. The lparams normally are width and height, but in case of a RelativeLayout, there is alignParentTop(), below()...
+For example, you have a listView and you want to have matchParent width and height. With lparams after defining a component, you can specify both. The lparams normally are width and height, but in case of a RelativeLayout, there is alignParentTop(), below()...
 ```kotlin
 verticalLayout {
     linearLayout {
@@ -66,7 +66,7 @@ And more specifically:
 There are other things that can be specified inside component. We will see one by one.
 
 ## Listeners
-Anko have listeners prepared to use in code. There are different for distinct components, but there is some basics. Example with a checkbox. setOnClickListener works in other like buttons (Can be used onClick also in buttons instead this). setChecked is for checkboxes.
+Anko has listeners prepared to use in code. These are different for distinct components, but there are some basics. Example with a checkbox. setOnClickListener works in other like buttons (Can be used onClick also in buttons instead this). setChecked is for checkboxes.
 ```kotlin
 checkBox {
     text = "checkbox"
@@ -76,7 +76,7 @@ checkBox {
     setChecked(/*true/false or a bool returning funcion*/)
 }
 ```
-In listeners tu can put values directly, or code, or a function that returns a value (Depends of type of listener)
+In listeners you can put values directly, or code, or a function that returns a value (Depends of type of listener)
 
 ## Types
 
