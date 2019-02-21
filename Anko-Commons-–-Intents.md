@@ -38,8 +38,8 @@ startActivity<SomeOtherActivity>("id" to 5)
 If you want to put more than one parameter, just split it with comma.
 ```kotlin
 startActivity<SomeOtherActivity>(
-"id" to 5,
-"city" to "Denpasar"
+    "id" to 5,
+    "city" to "Denpasar"
 )
 ```
 
