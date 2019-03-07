@@ -53,6 +53,6 @@ Make a call         | `makeCall(number)` without **tel:**
 Send a text         | `sendSMS(number, [text])` without **sms:**
 Browse the web      | `browse(url)`
 Share some text     | `share(text, [subject])`
-Send a email        | `email(email, [subject], [text])`
+Send an email        | `email(email, [subject], [text])`
 
 Arguments in square brackets (`[]`) are optional. Methods return true if the intent was sent.
