@@ -34,17 +34,16 @@ If you use `SQLiteOpenHelper`, you generally call `getReadableDatabase()` or `ge
 Anko provides a special class `ManagedSQLiteOpenHelper` that seamlessly replaces the default one. Here's how you can use it:
 
 ```kotlin
-class MyDatabaseOpenHelper(ctx: Context) : ManagedSQLiteOpenHelper(ctx, "MyDatabase", null, 1) {
+class MyDatabaseOpenHelper private constructor(ctx: Context) : ManagedSQLiteOpenHelper(ctx, "MyDatabase", null, 1) {
+    init {
+        instance = this
+    }
+
     companion object {
         private var instance: MyDatabaseOpenHelper? = null
 
         @Synchronized
-        fun getInstance(ctx: Context): MyDatabaseOpenHelper {
-            if (instance == null) {
-                instance = MyDatabaseOpenHelper(ctx.getApplicationContext())
-            }
-            return instance!!
-        }
+        fun getInstance(ctx: Context) = instance ?: MyDatabaseOpenHelper(ctx.applicationContext)
     }
 
     override fun onCreate(db: SQLiteDatabase) {
@@ -63,7 +62,7 @@ class MyDatabaseOpenHelper(ctx: Context) : ManagedSQLiteOpenHelper(ctx, "MyDatab
 
 // Access property for Context
 val Context.database: MyDatabaseOpenHelper
-    get() = MyDatabaseOpenHelper.getInstance(getApplicationContext())
+    get() = MyDatabaseOpenHelper.getInstance(this)
 ```
 
 So what's the sense? Instead of enclosing your code into `try` blocks, now you can just write this:
@@ -238,7 +237,7 @@ Anko already has parsers for simple single-column rows:
 Also, you can create a row parser from the class constructor. Assuming you have a class:
 
 ```kotlin
-class Person(val firstName: String, val lastName: String, val age: Int)
+data class Person(val firstName: String, val lastName: String, val age: Int)
 ```
 
 The parser will be as simple as:
