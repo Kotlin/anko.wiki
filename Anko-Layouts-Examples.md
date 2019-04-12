@@ -10,6 +10,7 @@
 	* [EditText](#edittext)
 	* [ImageView](#imageview)
 * [Layouts](#layouts)
+* [Styles](#styles)
 ## General
 First, some examples of real usage.
 
@@ -176,3 +177,39 @@ verticalLayout {
 ```
 
 You can use linearLayout, relativeLayout,verticalLayout,...
+
+## Styles
+Some android views have different styles (```Widget.AppCompat.Button.Colored, Widget.AppCompat.Button.Borderless...```). For use it you can add a Theme whose extends a ThemeOverlay and add a style attribute with a view style. Different views have different style attributes (```android:buttonStyle,materialButtonStyle,textInputStyle,...```).
+
+Some examples:
+### Outline Box Dense TextInputLayout
+
+styles.xml
+```xml
+<style name="App.ThemeOverlay.MaterialComponents.TextInputLayout.OutlinedBox.Dense"
+parent="ThemeOverlay.MaterialComponents.Light">
+        <item name="textInputStyle">
+            @style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense
+        </item>
+</style>
+```
+Using theme
+```kotlin
+themedTextInputLayout(R.style.App_ThemeOverlay_MaterialComponents_TextInputLayout_OutlinedBox_Dense)
+```
+
+### Colored Button
+
+styles.xml
+```xml
+<style name="App.ThemeOverlay.AppCompat.Button.Colored" 
+parent="ThemeOverlay.AppCompat.Light">
+        <item name="android:buttonStyle">
+            @style/Widget.AppCompat.Button.Colored
+        </item>
+</style>
+```
+Using theme
+```kotlin
+themedButton(R.style.App.ThemeOverlay.AppCompat.Button.Colored)
+```
