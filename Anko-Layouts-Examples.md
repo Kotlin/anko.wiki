@@ -187,7 +187,7 @@ Some examples:
 styles.xml
 ```xml
 <style name="App.ThemeOverlay.MaterialComponents.TextInputLayout.OutlinedBox.Dense"
-parent="ThemeOverlay.MaterialComponents.Light">
+       parent="ThemeOverlay.MaterialComponents.Light">
         <item name="textInputStyle">
             @style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense
         </item>
@@ -203,7 +203,7 @@ themedTextInputLayout(R.style.App_ThemeOverlay_MaterialComponents_TextInputLayou
 styles.xml
 ```xml
 <style name="App.ThemeOverlay.AppCompat.Button.Colored" 
-parent="ThemeOverlay.AppCompat.Light">
+       parent="ThemeOverlay.AppCompat.Light">
         <item name="android:buttonStyle">
             @style/Widget.AppCompat.Button.Colored
         </item>
@@ -211,5 +211,5 @@ parent="ThemeOverlay.AppCompat.Light">
 ```
 Using theme
 ```kotlin
-themedButton(R.style.App.ThemeOverlay.AppCompat.Button.Colored)
+themedButton(R.style.App_ThemeOverlay_AppCompat_Button_Colored)
 ```
