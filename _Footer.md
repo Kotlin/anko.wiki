@@ -1,1 +1,1 @@
-.zxcd
+DSL is sucking language :)
