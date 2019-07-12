@@ -1,2 +1,1 @@
-DSL is sucking language :) 
-   _from Lunmatu with hate_
+DSL is sucking language (_from Lunmatu with hate_)
