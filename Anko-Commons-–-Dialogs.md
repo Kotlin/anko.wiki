@@ -13,8 +13,8 @@ Dialog helpers are inside the `anko-commons` artifact. Add it as a dependency to
 
 ```groovy
 dependencies {
-    compile "org.jetbrains.anko:anko-commons:$anko_version"
-    compile "org.jetbrains.anko:anko-design:$anko_version" // For SnackBars
+    implementation "org.jetbrains.anko:anko-commons:$anko_version"
+    implementation "org.jetbrains.anko:anko-design:$anko_version" // For SnackBars
 }
 ```
 
