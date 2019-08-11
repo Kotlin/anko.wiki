@@ -13,7 +13,7 @@ All helpers are inside the `anko-commons` artifact. Add it as a dependency to yo
 
 ```groovy
 dependencies {
-    compile "org.jetbrains.anko:anko-commons:$anko_version"
+    implementation "org.jetbrains.anko:anko-commons:$anko_version"
 }
 ```
 
