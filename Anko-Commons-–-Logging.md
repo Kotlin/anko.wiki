@@ -10,7 +10,7 @@
 
 ```groovy
 dependencies {
-    compile "org.jetbrains.anko:anko-commons:$anko_version"
+    implementation "org.jetbrains.anko:anko-commons:$anko_version"
 }
 ```
 
