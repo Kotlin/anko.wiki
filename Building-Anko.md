@@ -17,7 +17,6 @@ git clone git://github.com/kotlin/anko.git && cd anko
 **2.** Fetch the required dependencies (usually takes several minutes):
 
 ```bash
-ant -f download_android_sdk.xml
 ant -f update_dependencies.xml
 ```
 
