@@ -10,14 +10,3 @@ Anko consists of several parts:
 * [Anko Layouts](https://github.com/Kotlin/anko/wiki/Anko-Layouts): a fast and type-safe way to write dynamic Android layouts;
 * [Anko SQLite](https://github.com/Kotlin/anko/wiki/Anko-SQLite): a query DSL and parser collection for Android SQLite.
 * [Anko Coroutines](https://github.com/Kotlin/anko/wiki/Anko-Coroutines): utilities based on the [kotlinx.coroutines](https://github.com/Kotlin/kotlinx.coroutines) library.
-
-the dog doesn't know his owner in this place!
-
-
-
-
-
-
-
-
-Don't Touch ME!
