@@ -1,1 +1,1 @@
-Powered by Samawi  & #SamiAzar :|
+Powered by Samawi  & SamiAzar :|
